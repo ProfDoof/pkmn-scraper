@@ -297,4 +297,28 @@ mod tests {
             println!("{change:#?}")
         }
     }
+
+    #[test]
+    fn test_super_nested_hash_map() {
+        let map1 = HashMap::from([(
+            1,
+            HashMap::from([(1, HashMap::from([(1, HashSet::from([1, 2, 3]))]))]),
+        )]);
+        let map2 = HashMap::from([(
+            1,
+            HashMap::from([(1, HashMap::from([(1, HashSet::from([1, 3]))]))]),
+        )]);
+
+        let changeset = ArbitraryDiff::<
+            scopes::map_value_diff::Arbitrarily,
+            scopes::map_value_diff::Arbitrarily,
+        >::diff_with(&map1, &map2);
+        for change in changeset.pure_changes() {
+            println!("{change:#?}")
+        }
+
+        for change in changeset.changes() {
+            println!("{change:#?}")
+        }
+    }
 }

@@ -1,5 +1,6 @@
 use crate::arbitrary::change::HasChanges;
 use ::std::fmt::Debug;
+use ::std::marker::PhantomData;
 
 mod change;
 mod changeset;
@@ -33,7 +34,7 @@ impl<V> HasChanges for Modification<V> {
     }
 }
 
-pub trait Diff<'datastructure, DiffAlgorithmScope = scopes::Base, ValueDiffScope = scopes::Base> {
+pub trait Diff<'datastructure, DiffAlgorithmScope = scopes::Base> {
     type ChangeType: HasChanges + Clone + Debug;
 }
 
@@ -61,8 +62,6 @@ where
     }
 }
 
-pub trait ArbitraryDiff<'datastructure, Scope = scopes::Base, ValueScope = scopes::Base>:
-    Diff<'datastructure, Scope, ValueScope>
-{
+pub trait ArbitraryDiff<'datastructure, Scope = scopes::Base>: Diff<'datastructure, Scope> {
     fn diff_with(&'datastructure self, other: &'datastructure Self) -> Self::ChangeType;
 }
